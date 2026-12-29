@@ -5,22 +5,33 @@
 | skill | 内容 |
 |---|---|
 | [`doc-refine`](doc-refine/SKILL.md) | 文書を整理し、AI どうしのレビューと修正を、指摘がなくなるまで繰り返す |
-| [`git-commit`](git-commit/SKILL.md) | ステージした変更から、日本語のコミットを作る（Claude Code 用） |
+| [`git-commit`](git-commit/SKILL.md) | 困っていたこと・目的・この方法にした理由が分かるコミットを作る |
 
-## 使い方
-
-使う PC に clone し、使う skill だけをリンクする。更新は `git pull`。
+## セットアップ
 
 ```bash
 git clone git@github.com:snoozers/agent-skills.git ~/agent-skills
-
-# Claude Code
-mkdir -p ~/.claude/skills
-ln -s ~/agent-skills/doc-refine ~/.claude/skills/doc-refine
-
-# Codex
-mkdir -p ~/.agents/skills
-ln -s ~/agent-skills/doc-refine ~/.agents/skills/doc-refine
+~/agent-skills/setup.sh
 ```
 
-リンク先に同じ名前のフォルダーがあるときは、先に退避する（あるまま打つと、その中にリンクができる）。
+`setup.sh` は、このリポジトリのすべての skill を次の場所にリンクする。何度実行しても同じ結果になる。
+
+| ツール | リンクする場所 | 条件 |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | いつも |
+| Codex | `~/.agents/skills/` | `~/.codex` があるとき |
+
+- 同じ名前の skill がすでにあれば、消さずに `~/.claude/skills-backup/`（Codex は `~/.agents/skills-backup/`）へ移す。
+- `~/.claude/skills` が `~/dotfiles/claude/skills` へのリンクになっている PC では、中身ごと普通のフォルダーに戻す。**dotfiles を `git pull` する前に実行する**（先に pull すると、dotfiles の中にあった skill が消えることがある）。
+
+## 更新
+
+```bash
+git -C ~/agent-skills pull
+```
+
+skill が増えた・減ったときは、続けて `~/agent-skills/setup.sh` を実行する。
+
+## やめるとき
+
+使わない skill のリンクを消す（例: `rm ~/.claude/skills/doc-refine`）。`setup.sh` をもう一度実行すると、またリンクされる。
